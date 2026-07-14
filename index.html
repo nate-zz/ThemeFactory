@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en" data-theme="automata">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ThemeLab — theme playground</title>
+<link rel="stylesheet" href="themes/nightcity/tokens.css">
+<link rel="stylesheet" href="themes/automata/tokens.css">
+<link rel="stylesheet" href="themes/tape/tokens.css">
+<link rel="stylesheet" href="themes/cupertino/tokens.css">
+<link rel="stylesheet" href="themes/cupertino-night/tokens.css">
+<link rel="stylesheet" href="themes/overprint/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/marketing.css">
+</head>
+<body>
+
+<div class="app" data-view="dashboard">
+  <aside class="sidebar dash-only">
+    <div class="logo">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span class="logo-word">Halcyon</span>
+    </div>
+
+    <nav class="nav" aria-label="Sections">
+      <a class="nav-item is-active" href="#"><span class="nav-dot"></span>Overview</a>
+      <a class="nav-item" href="#"><span class="nav-dot"></span>Ventures</a>
+      <a class="nav-item" href="#"><span class="nav-dot"></span>Activity</a>
+      <a class="nav-item" href="#"><span class="nav-dot"></span>Settings</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header class="topbar dash-only">
+      <div>
+        <h1 class="page-title">Halcyon — ops</h1>
+        <p class="page-sub" id="page-sub">All ventures · last 30 days</p>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-ghost" id="toast-test" type="button">Toast test</button>
+        <button class="btn btn-primary" id="refresh" type="button">Refresh data</button>
+      </div>
+    </header>
+
+    <section class="tiles dash-only" id="tiles" aria-label="Venture stats"></section>
+
+    <section class="grid-main dash-only">
+      <article class="card card-chart">
+        <header class="card-head">
+          <h2 class="card-title">Sundial sign-ups</h2>
+          <span class="card-meta">daily · 30d</span>
+        </header>
+        <div class="chart-slot" id="chart-checkins" data-loading></div>
+      </article>
+
+      <article class="card card-chart">
+        <header class="card-head">
+          <h2 class="card-title">Revenue by venture</h2>
+          <span class="card-meta">June</span>
+        </header>
+        <div class="chart-slot" id="chart-revenue" data-loading></div>
+      </article>
+    </section>
+
+    <section class="grid-lower dash-only">
+      <article class="card">
+        <header class="card-head">
+          <h2 class="card-title">Recent activity</h2>
+          <span class="card-meta">live-ish</span>
+        </header>
+        <div class="table-wrap">
+          <table class="table" id="activity-table">
+            <thead>
+              <tr><th>Event</th><th>Venture</th><th>When</th><th>Status</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card">
+        <header class="card-head">
+          <h2 class="card-title">Component zoo</h2>
+          <span class="card-meta">every control, one place</span>
+        </header>
+        <div class="zoo">
+          <div class="zoo-row">
+            <button class="btn btn-primary" type="button">Save changes</button>
+            <button class="btn btn-ghost" type="button">Cancel</button>
+            <button class="btn btn-danger" type="button">Delete venture</button>
+            <button class="btn btn-primary" disabled type="button">Disabled</button>
+          </div>
+          <div class="zoo-row">
+            <span class="badge badge-ok">Shipped</span>
+            <span class="badge badge-warn">Paused</span>
+            <span class="badge badge-bad">Failing</span>
+            <span class="badge">Neutral</span>
+          </div>
+          <div class="zoo-row zoo-fields">
+            <label class="field">
+              <span class="field-label">Venture name</span>
+              <input class="input" type="text" placeholder="e.g. Sundial" value="">
+            </label>
+            <label class="field">
+              <span class="field-label">Category</span>
+              <select class="input">
+                <option>Productivity</option><option>Finance</option><option>Games</option><option>Tools</option>
+              </select>
+            </label>
+          </div>
+          <div class="zoo-row">
+            <label class="switch">
+              <input type="checkbox" checked>
+              <span class="switch-track" aria-hidden="true"></span>
+              <span>Notifications</span>
+            </label>
+            <label class="switch">
+              <input type="checkbox">
+              <span class="switch-track" aria-hidden="true"></span>
+              <span>Public profile</span>
+            </label>
+          </div>
+          <div class="zoo-row">
+            <div class="progress" role="progressbar" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100" aria-label="Q3 goal">
+              <div class="progress-fill" style="width:72%"></div>
+            </div>
+            <span class="progress-label">Q3 goal · 72%</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="site" aria-label="Marketing site preview">
+      <nav class="site-nav">
+        <div class="shell site-nav-inner">
+          <span class="site-word">Perk</span>
+          <div class="site-links">
+            <a href="#features">Features</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#">Support</a>
+          </div>
+          <button class="btn btn-primary" type="button">Get the app</button>
+        </div>
+      </nav>
+
+      <header class="hero">
+        <div class="shell hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow">Perk for iOS</p>
+            <h1 class="hero-title">Scan. Sip.<br>Never punch a card.</h1>
+            <p class="hero-sub">Your loyalty cards, order history, and café map in one app. Scan at the counter, stack the stamps, and watch the free ones add up.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary btn-lg" type="button">Get the app</button>
+              <button class="btn btn-ghost btn-lg" type="button">See features</button>
+            </div>
+            <p class="hero-trust">★ 4.9 · 2,300 ratings on the App Store</p>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="phone">
+              <div class="phone-screen">
+                <span class="phone-word">Perk</span>
+                <div class="phone-barcode"></div>
+                <div class="phone-row"><span>Oat latte</span><span>1 to free</span></div>
+                <div class="phone-row"><span>Cold brew</span><span>3 stamps</span></div>
+                <div class="phone-row"><span>This week</span><span>4 visits</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="stats-band">
+        <div class="shell stats-inner">
+          <div class="stat"><span class="stat-value">1.2M</span><span class="stat-label">stamps collected</span></div>
+          <div class="stat"><span class="stat-value">340</span><span class="stat-label">cafés on board</span></div>
+          <div class="stat"><span class="stat-value">9 sec</span><span class="stat-label">average checkout</span></div>
+        </div>
+      </section>
+
+      <section class="features shell" id="features">
+        <h2 class="section-title">Everything between the counter and the last sip</h2>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5v14M7 5v14M11 5v14M15 5v9M19 5v14"/></svg>
+            </div>
+            <h3>One-scan stamps</h3>
+            <p>Your punch cards live in your pocket now. One scan at the counter and the stamp is yours.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19h16M6 16V9M11 16V5M16 16v-6M21 16V8"/></svg>
+            </div>
+            <h3>Order history</h3>
+            <p>Every pour, remembered. Reorder your usual in two taps and see where the oat milk budget went.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3 3-4.5 5.5-4.5S13.7 16 14.5 19"/><circle cx="17.5" cy="9.5" r="2.5"/><path d="M15.5 19c.5-2.2 1.8-3.5 4-3.5 1 0 1.8.3 2.5.8"/></svg>
+            </div>
+            <h3>Friends & streaks</h3>
+            <p>See the year add up, compare streaks with friends, and screenshot the recap in December.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="quote-band">
+        <div class="shell">
+          <blockquote class="quote">
+            <p>"I stopped carrying six punch cards in March. The yearly recap is the only coffee feature I've ever screenshotted."</p>
+            <cite>Dana R. · caffeinated since 2022</cite>
+          </blockquote>
+        </div>
+      </section>
+
+      <section class="pricing shell" id="pricing">
+        <h2 class="section-title">Pricing</h2>
+        <div class="pricing-grid">
+          <article class="price-card">
+            <h3>Free</h3>
+            <p class="price"><span class="price-value">$0</span></p>
+            <ul class="price-list">
+              <li>One-scan stamps</li>
+              <li>Order history</li>
+              <li>30-day history</li>
+            </ul>
+            <button class="btn btn-ghost" type="button">Get started</button>
+          </article>
+          <article class="price-card is-featured">
+            <p class="price-flag">Most popular</p>
+            <h3>Pro</h3>
+            <p class="price"><span class="price-value">$4.99</span><span class="price-per">/month</span></p>
+            <ul class="price-list">
+              <li>Full history & yearly recap</li>
+              <li>Friends & streak comparisons</li>
+              <li>Café map & widgets</li>
+            </ul>
+            <button class="btn btn-primary" type="button">Start Pro</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="cta-band">
+        <div class="shell cta-inner">
+          <h2>The stamps add up. Start scanning.</h2>
+          <button class="btn btn-invert btn-lg" type="button">Get Perk</button>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <div class="shell footer-inner">
+          <span class="site-word">Perk</span>
+          <div class="site-links">
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Support</a>
+          </div>
+          <span class="footer-fine">© 2026 Perk Coffee Co. (fictional)</span>
+        </div>
+      </footer>
+    </section>
+  </main>
+</div>
+
+<aside class="lab" id="lab" aria-label="ThemeLab controls">
+  <header class="lab-head" id="lab-head" title="Drag to move">
+    <span class="lab-mark" aria-hidden="true"></span>
+    <span class="lab-title">ThemeLab</span>
+    <button class="lab-collapse" id="lab-collapse" type="button" aria-expanded="true" aria-label="Collapse controls">−</button>
+  </header>
+  <div class="lab-body" id="lab-body">
+    <div class="view-switch" role="group" aria-label="Preview surface">
+      <button class="view-btn is-active" data-view-btn="dashboard" type="button" aria-pressed="true">Dashboard</button>
+      <button class="view-btn" data-view-btn="site" type="button" aria-pressed="false">Website</button>
+    </div>
+
+    <section class="theme-rail" aria-label="Themes">
+      <h2 class="rail-title">Themes</h2>
+      <ul class="theme-list" id="theme-list"></ul>
+      <div class="rail-actions">
+        <button class="btn btn-ghost btn-sm" id="export-tokens" type="button">Copy tokens</button>
+        <button class="btn btn-ghost btn-sm" id="open-modal" type="button">Modal test</button>
+      </div>
+      <p class="rail-hint">★ sets the default theme. Add a theme: drop a file in <code>themes/</code> and register it in <code>js/themes.js</code>.</p>
+    </section>
+  </div>
+</aside>
+
+<dialog class="modal" id="modal">
+  <form method="dialog" class="modal-body">
+    <h2 class="card-title">Archive Project001?</h2>
+    <p class="modal-text">Its hub note stays in the vault. The repo folder moves to Archive and stops appearing on the dashboard.</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" value="cancel" type="submit">Keep it</button>
+      <button class="btn btn-primary" value="confirm" type="submit">Archive</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="js/themes.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
